@@ -311,26 +311,3 @@ exportMethods(
     rowMaxs, colMaxs, rowMins, colMins, rowRanges, colRanges
 )
 
-
-### - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-### TEMPORARY HACK: Re-export stuff that used to be defined in DelayedArray
-### but that has been moved to and is now imported from S4Arrays. This is
-### for compatibility with package code written before this move.
-### TODO: Fix affected packages and get rid of this.
-
-export(
-    ## Used in DelayedMatrixStats package (DelayedArray::t() also used
-    ## in beachmat):
-    t, makeNindexFromArrayViewport,
-
-    ## Used in beachmat:
-    DummyArrayGrid, RegularArrayGrid, extract_array, is_sparse, write_block,
-
-    ## Used in bsseq:
-    colsum, ArbitraryArrayGrid, read_block
-)
-
-exportMethods(
-    t
-)
-
