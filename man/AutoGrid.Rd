@@ -45,7 +45,8 @@ setAutoGridMaker(GRIDMAKER="defaultAutoGrid")
 
 ## A specialized version of defaultAutoGrid() to create an automatic
 ## grid on a RealizationSink derivative:
-defaultSinkAutoGrid(sink, block.length=NULL, chunk.grid=NULL)
+defaultSinkAutoGrid(sink, block.length=NULL, chunk.grid=NULL,
+                    block.shape="first-dim-grows-first")
 }
 
 \arguments{
@@ -70,8 +71,7 @@ defaultSinkAutoGrid(sink, block.length=NULL, chunk.grid=NULL)
   }
   \item{block.shape}{
     A string specifying the shape of the blocks.
-    See \code{\link{makeCappedVolumeBox}} for a description of the
-    supported shapes.
+    See \code{?\link{makeCappedVolumeBox}} for the list of supported shapes.
     By default \code{getAutoBlockShape()} is used.
   }
   \item{nrow}{

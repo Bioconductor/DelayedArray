@@ -221,14 +221,16 @@ normarg_grid <- function(grid, x)
 ### To create a grid that is "optimal" for use in sinkApply().
 ###
 
-defaultSinkAutoGrid <- function(sink, block.length=NULL, chunk.grid=NULL)
+defaultSinkAutoGrid <- function(sink, block.length=NULL, chunk.grid=NULL,
+                                block.shape="first-dim-grows-first")
 {
     sink_dim <- dim(sink)
     if (is.null(sink_dim))
-        stop(wmsg("'sink_dim' must be an array-like object"))
+        stop(wmsg("'sink' must be an array-like object"))
     block_len <- .normarg_block.length(block.length, type(sink))
     chunk_grid <- .normarg_chunk.grid(chunk.grid, sink, "'sink'")
-    .block_grid(sink_dim, block_len, chunk_grid, "first-dim-grows-first")
+    block_shape <- .normarg_block.shape(block.shape)
+    .block_grid(sink_dim, block_len, chunk_grid, block_shape)
 }
 
 

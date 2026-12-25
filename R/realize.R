@@ -7,22 +7,25 @@
 ### - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 ### Internal helper to support block by block realization
 ###
-### Used by coercion to RleArray, HDF5Array::writeHDF5Array(), and
-### HDF5Array::writeTENxMatrix().
+### Used by coercion to RleArray, HDF5Array::writeHDF5Array(),
+### HDF5Array::writeTENxMatrix(), ZarrArray::writeZarrArray(),
+### and ZarrArray::writeZarrSparseMatrix().
 ###
 
-BLOCK_write_to_sink <- function(sink, x, verbose=NA)
+BLOCK_write_to_sink <- function(sink, x, block.shape="first-dim-grows-first",
+                                verbose=NA)
 {
-    stopifnot(identical(dim(x), dim(sink)))
-    verbose <- normarg_verbose(verbose)
-
-    ## 'x' and 'sink' might both have their physical chunks but we must
-    ## choose a grid that is compatible with the physical chunks of 'sink'.
-    ## Calling 'defaultSinkAutoGrid()' on 'sink' will produce such grid.
+    stopifnot(identical(dim(sink), dim(x)))
+    ## --- REVISIT THIS ---
+    ## 'sink' and 'x' might both have underlying physical chunks. For now
+    ## we choose to use a grid that is compatible with the physical chunks
+    ## of 'sink'. Calling 'defaultSinkAutoGrid()' on 'sink' generates such
+    ## grid.
     ## TODO: Note that it might be beneficial to use a grid that is **also**
-    ## compatible with the physical chunks of 'x' so we might want to add
-    ## that kind of capability to 'defaultSinkAutoGrid()'.
-    grid <- defaultSinkAutoGrid(sink)
+    ## compatible with the physical chunks of 'x' when possible, so we might
+    ## want to add that kind of capability to 'defaultSinkAutoGrid()'.
+    grid <- defaultSinkAutoGrid(sink, block.shape=block.shape)
+    verbose <- normarg_verbose(verbose)
 
     FUN <- function(sink, viewport, x, verbose, verbose_read_block)
     {
